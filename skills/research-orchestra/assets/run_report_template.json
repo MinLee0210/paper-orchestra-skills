@@ -15,6 +15,7 @@
     "plotting": {"status": "pending", "artifact": "figures/info.json", "notes": ""},
     "section_writing": {"status": "pending", "artifact": "latex_writeup/raw_draft_paper.tex", "notes": ""},
     "refinement": {"status": "pending", "artifact": "final_paper.pdf", "notes": ""},
+    "evidence_audit": {"status": "pending", "artifact": "evidence_audit/numbers_report.json", "notes": ""},
     "evaluation": {"status": "optional", "artifact": "metrics/", "notes": ""}
   },
   "retries": [],

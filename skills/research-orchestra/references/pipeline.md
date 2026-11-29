@@ -10,9 +10,13 @@ This file is the detailed companion to `SKILL.md`. Read it when you need exact a
 | 1 | `research-outline` | idea, log, template, guidelines | `outline.json` | valid JSON; three top-level plans; citation hints cover every named dependency |
 | 2a | `research-literature-review` | outline, idea, log, template, guidelines | `literature_agent_output/*` | every paper verified; cutoff respected; >=20 unique papers for a full paper (below that the validator warns and the orchestrator must tell the user coverage is thin) |
 | 2b | `research-plotting` | outline, idea, log | `figures/*`, `plotting_results.json`, `figures/info.json` | every planned figure produced or explicitly skipped with a reason |
-| 3 | `research-section-writing` | merged template, outline, citation map, figures, inputs | `latex_writeup/raw_draft_paper.tex` | PDF compiles |
-| 4 | `research-content-refinement` | draft, log, citation map, guidelines | `final_paper.tex`, `final_paper.pdf` | compile succeeds; page limit respected; no undefined citations/refs |
+| 3 | `research-section-writing` | merged template, outline, citation map, figures, inputs | `latex_writeup/raw_draft_paper.tex`, `claims_grounding.json` | PDF compiles; no number check errors |
+| 4 | `research-content-refinement` | draft, log, citation map, guidelines | `final_paper.tex`, `final_paper.pdf` | compile succeeds; page limit respected; no undefined citations/refs; evidence audit passes |
 | 5 | `research-evaluation` | final PDF/TeX, optional ground truth | `metrics/*.json` | metrics are computed from real files, not estimated |
+
+## Evidence gate
+
+`evidence_audit/numbers_report.json` records hashes of `final_paper.tex`, the files it includes, and the sources. Any edit to one of them makes the report stale. `evidence_audit/audit.json` holds the independent auditor's verdict; the orchestrator reads it and requires `pass`. `pipeline_status.py` checks the number report only, because the verdict is a judgment the script cannot re-verify.
 
 ## `outline.json`
 

@@ -10,6 +10,7 @@ remains, and 1 when the project looks malformed.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -24,6 +25,28 @@ def valid_json(path: Path) -> bool:
         json.loads(path.read_text(encoding="utf-8"))
         return True
     except (OSError, ValueError):
+        return False
+
+
+def digest(path: Path) -> str:
+    """Hash a text file independently of its line endings, as the number check does."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def numbers_checked(root: Path) -> bool:
+    """True when the number report passed and still describes the current files."""
+    try:
+        report = json.loads((root / "evidence_audit" / "numbers_report.json").read_text(encoding="utf-8"))
+        if report["ok"] is not True or report["paper_sha256"] != digest(root / "final_paper.tex"):
+            return False
+        if any(digest(root / name) != value for name, value in report["included_sha256"].items()):
+            return False
+        sources = report["source_sha256"]
+        return all(
+            sources[name] == digest(root / "raw_materials" / name)
+            for name in sources if name in ("experimental_log.md", "idea.md")
+        ) and "experimental_log.md" in sources
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return False
 
 
@@ -49,6 +72,7 @@ def inspect(root: Path) -> tuple[list[tuple[str, bool, str]], str]:
         ("refinement workdir", refine.is_dir(), str(refine)),
         ("final tex", exists(root / "final_paper.tex"), str(root / "final_paper.tex")),
         ("final pdf", exists(root / "final_paper.pdf"), str(root / "final_paper.pdf")),
+        ("number check", numbers_checked(root), str(root / "evidence_audit" / "numbers_report.json")),
         ("metrics", any((root / "metrics").glob("*.json")) if (root / "metrics").is_dir() else False, str(root / "metrics")),
     ]
 
@@ -77,6 +101,9 @@ def inspect(root: Path) -> tuple[list[tuple[str, bool, str]], str]:
 
     if not (status["final tex"] and status["final pdf"]):
         return checks, "Stage 4 incomplete: refine until final_paper.tex and final_paper.pdf exist."
+
+    if not status["number check"]:
+        return checks, "Evidence gate: run `research-evidence-audit`; the number report is missing, failing, or stale."
 
     if not status["metrics"]:
         return checks, "Pipeline complete. Optional: run `research-evaluation` for metrics."

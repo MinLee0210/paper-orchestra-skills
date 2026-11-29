@@ -62,7 +62,10 @@ jobs:
 
       - name: Run offline demo checks
         run: |
-          python skills/research-orchestra/scripts/pipeline_status.py examples/paper-project || test $? -eq 2
+          (cd examples/paper-project && python ../../skills/research-evidence-audit/scripts/check_numbers.py \
+            final_paper.tex --source raw_materials/experimental_log.md --source raw_materials/idea.md \
+            --claims claims_grounding.json --citation-map literature_agent_output/citation_map.json)
+          python skills/research-orchestra/scripts/pipeline_status.py examples/paper-project
           python skills/research-literature-review/scripts/build_bib.py \
             --registry tests/fixtures/registry.json --out /tmp/lit
           python skills/research-literature-review/scripts/inject_citations.py \
@@ -71,3 +74,13 @@ jobs:
           python skills/research-literature-review/scripts/validate_literature.py \
             --dir /tmp/lit --outline /tmp/lit/outline_v1.json --registry tests/fixtures/registry.json \
             --min-papers 3
+
+      - name: Scaffold a task and run one budgeted experiment
+        run: |
+          set -euo pipefail
+          python skills/research-task-setup/scripts/new_task.py /tmp/demo-task
+          python skills/research-task-setup/scripts/check_task.py /tmp/demo-task --run --expect correct --repeat 2
+          loop=skills/research-experiment-loop/scripts/loop.py
+          python "$loop" init --task /tmp/demo-task --run /tmp/demo-run --max-evals 2
+          python "$loop" eval --run /tmp/demo-run --program program_0
+          python "$loop" status --run /tmp/demo-run

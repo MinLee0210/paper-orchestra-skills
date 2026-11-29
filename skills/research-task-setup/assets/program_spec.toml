@@ -1,0 +1,7 @@
+schema_version = 1
+code_root = "src"
+
+[entrypoint]
+path = "program.py"
+language = "python"
+type = "script"

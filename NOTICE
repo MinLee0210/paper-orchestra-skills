@@ -22,8 +22,33 @@ The conference style files (*.sty, *.bst) are the official files distributed
 with each venue's author kit and remain subject to their original terms. Their
 copyright headers are preserved.
 
-The scripts in this repository are a clean-room reimplementation using the
+The scripts of the paper pipeline are a clean-room reimplementation using the
 Python standard library unless a dependency is explicitly documented.
+
+AI-Scientist-v3 (Apache License 2.0)
+-------------------------------------
+Parts of this repository are adapted from:
+  The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific
+  (Co-)Discovery
+  Robert Tjarko Lange, Luca Grillotti, Yutaro Yamada, Rujikorn Charakorn,
+  David Ha
+  https://github.com/SakanaAI/AI-Scientist-v3  (commit f8ae47d)
+  Copyright 2026 Sakana AI
+  Licensed under the Apache License, Version 2.0.
+
+Adapted material: the workflows, rules, and prompt directives in
+skills/research-task-setup, skills/research-experiment-loop,
+skills/research-ablation-study, skills/research-evidence-audit,
+skills/research-section-writing/references/writing-style.md, and the related
+framing, revision, figure, and citation-gap rules added to the paper-pipeline
+skills.
+
+Changes: the material was rewritten as harness-independent Agent Skills,
+shortened, and merged. skills/research-task-setup/assets/evaluate.py is a
+modified, shortened version of the upstream evaluator template
+(skills/setup-task/templates/evaluate.py) with a different demo task, and keeps
+several of its names and its structure. The other scripts are new
+standard-library code. Details are in docs/upstream.md.
 
 Third-party skills (MIT License)
 --------------------------------

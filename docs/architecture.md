@@ -32,6 +32,24 @@ flowchart LR
 
 Stages 2a (literature) and 2b (plotting) run concurrently because they share only immutable inputs and write to separate directories.
 
+## Upstream of the pipeline: producing the log
+
+```mermaid
+flowchart LR
+  Q[Question or repository] --> TS[Task setup]
+  TS --> EL[Experiment loop]
+  EL --> AB[Ablation study + final evaluation]
+  AB --> LOG[experimental_log.md]
+```
+
+These stages are optional: a project with finished experiments starts at the inputs. Their gates are of the same kind as the pipeline's.
+
+| Stage | Writes | Gate |
+|---|---|---|
+| Task setup | `task.md`, `evaluate.py`, `program_0/` | baseline scores correct and replays; negative programs score incorrect |
+| Experiment loop | sealed task snapshot, append-only `attempts.jsonl`, programs | one evaluation per program, within budget, unchanged evaluator |
+| Ablation study | run table, summary, post-hoc analyses | one change per variant; failed runs listed; final data unseen by the search |
+
 ## Stage contracts
 
 ### 0. Inputs
@@ -52,11 +70,13 @@ Reads the outline and source materials. Writes figures, `plotting_results.json`,
 
 ### 3. Section writing
 
-Reads the merged template, outline, citation map, figures, idea, log, and guidelines. Writes `raw_draft_paper.tex`. Gate: the draft compiles.
+Reads the merged template, outline, citation map, figures, idea, log, and guidelines. Writes `raw_draft_paper.tex` and `claims_grounding.json`. Gate: the draft compiles and the number check has no errors.
 
 ### 4. Content refinement
 
 Reads the draft, log, citation map, and guidelines. Writes review JSON, revised sources, screenshots, and the final `.tex`/`.pdf`. The reviewer is an independent context and produces three samples per round, aggregated by mean or median. Gate: compile succeeds, the aggregated reviewer score did not decrease, the page limit is met, no undefined citations or references.
+
+**Evidence gate.** A revision that adds an unsupported number is rejected regardless of score. Before the paper is final, the number check must pass for the current file and an independent read-only auditor must find the claims consistent with the log.
 
 ### 5. Evaluation
 
@@ -94,6 +114,10 @@ Because these are files, a run can be resumed, diffed, and audited. The `researc
 **Targeted matches are stricter.** A canonical paper lookup is a different task from exploring a field. A near-title match is often a different paper, so targeted verification requires a title ratio of at least 90 and a year or author check.
 
 **Review is ensembled and independent.** The writer does not grade its own revision. Three reviewer samples at temperature 0.75 are aggregated, and the accept/reject rule operates on the aggregate. This reduces the chance that a single noisy sample flips the decision.
+
+**Scores and truth are separate gates.** A reviewer score rewards writing and positioning; it can rise while a number drifts. The evidence audit checks the numbers deterministically and the claims independently, and either failure blocks the paper.
+
+**Budgets are enforced by a ledger, not by instruction.** An agent told to evaluate each program once may still retry. The experiment loop script counts a call when it starts, refuses a second evaluation of a program, and refuses to run after the task files change.
 
 **The repository tests itself.** `tests/` covers the leakage gate, matching thresholds, provider normalization and fallback, bibliography construction, reviewer aggregation, LaTeX linting, template scaffolding, and the demo output. CI compiles the CVPR, ICLR, IEEE, and arXiv bundles; the systems bundles are scaffolded and validated but not compiled in CI.
 

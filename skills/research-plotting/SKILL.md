@@ -81,6 +81,17 @@ PaperOrchestra retrieves a few similar figures before planning. If the user has 
 - Axis labels include units. No title inside the image if the caption already names it.
 - For two-column venues, design for a single column unless the figure is explicitly wide.
 
+## Readability budgets
+
+Defaults per figure; relax one only with a stated reason:
+
+- at most 4 panels, and at most 3 per row;
+- at most 6 categories and 4 series per panel;
+- the same color and marker for the same method in every figure;
+- size for the final placement (column or full width). If labels become unreadable, simplify or split the figure instead of shrinking it.
+
+For raster output, render at least 2400 px wide for full width or 1200 px for a column, from source; never upscale. Plot a search or training trajectory only when the claim is about dynamics or sample efficiency; otherwise compare final results directly. A negative or null result gets the same honest axes as a positive one.
+
 ## Aspect ratios
 
 Use the ratio requested in the plan. Map it to a matplotlib figure size with `figsize=(w, w * h_ratio)`; keep the rendered PDF tight with `bbox_inches="tight"`.

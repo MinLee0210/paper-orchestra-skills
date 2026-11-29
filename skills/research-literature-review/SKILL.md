@@ -133,6 +133,15 @@ Checks:
 
 Treat 20 unique papers as the minimum for a full research paper and 40+ as healthy. A thin registry is a reason to rerun discovery, not a reason to lower the bar.
 
+## Optional: citation gap pass after drafting
+
+A full draft shows gaps the outline could not predict. Run one targeted pass, not a new survey:
+
+1. Read the draft and name at most three paragraphs where a comparator, benchmark, or positioning claim is thinly supported. Ignore numbers already grounded in the log, and do not add citations only to enlarge the bibliography.
+2. For each, write one to three focused queries. Discover and verify exactly as in Phases 1 and 2, with the same cutoff and thresholds.
+3. Merge the verified entries into the registry, rebuild with `build_bib.py`, and rewrite only the targeted paragraphs.
+4. Run the validator again. If nothing verifies, narrow the claim.
+
 ## Non-negotiable rules
 
 - **No invented citations.** A plausible-looking BibTeX entry is worse than a missing one.

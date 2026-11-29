@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "paper": "final_paper.tex",
+  "paper_sha256": "0727c3393ddc189716294cf45f248a3f9039539706b58c95f775b7e295fd8a47",
+  "included_sha256": {},
+  "source_sha256": {
+    "experimental_log.md": "2db100336f88980500b28a4f46777da6d733a9e0317b9eb7cac258431fffabc6",
+    "idea.md": "8f78502fd31e5132cb18a3f4bb2e978927e436fb922475ecca702e76bc468258"
+  },
+  "counts": {
+    "checked": 84,
+    "source": 76,
+    "derived": 8,
+    "unsupported": 0
+  },
+  "derived": [
+    {
+      "value": "0.5",
+      "derivation": "12.9 - 12.4"
+    },
+    {
+      "value": "11.4",
+      "derivation": "69.8 - 58.4"
+    },
+    {
+      "value": "13.2",
+      "derivation": "62.9 - 49.7"
+    },
+    {
+      "value": "8.9",
+      "derivation": "69.8 - 60.9"
+    },
+    {
+      "value": "10.6",
+      "derivation": "62.9 - 52.3"
+    },
+    {
+      "value": "1.5",
+      "derivation": "62.9 - 61.4"
+    },
+    {
+      "value": "4.1",
+      "derivation": "62.9 - 58.8"
+    },
+    {
+      "value": "0.1",
+      "derivation": "63.0 - 62.9"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

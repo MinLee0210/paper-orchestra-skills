@@ -40,6 +40,11 @@
       "artifact": "final_paper.pdf",
       "notes": "Three-review ensemble accepted one revision; final compile has no undefined citations. Page images were checked locally."
     },
+    "evidence_audit": {
+      "status": "partial",
+      "artifact": "evidence_audit/numbers_report.json",
+      "notes": "Number check passes with eight declared derivations. The independent claim audit was not run for the demo, so there is no audit.json."
+    },
     "evaluation": {
       "status": "skipped",
       "artifact": "metrics/",

@@ -1,10 +1,10 @@
 # PaperOrchestra Skills
 
-**Agent Skills for research: a verified paper pipeline from idea and experiment logs, plus ideation, experiment design, and talks.**
+**Agent Skills for research: budgeted experiments, a verified paper pipeline with an evidence gate, plus ideation, experiment design, and talks.**
 
 PaperOrchestra Skills is an open-source collection of portable [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills). Its core turns unstructured pre-writing materials into a complete research paper: outline, figures, verified literature review, LaTeX sections, iterative peer-review refinement, and a final PDF. It is a skill-native port of [Google Research's PaperOrchestra](https://github.com/google-research/paper-orchestra) (Song et al., 2026), redesigned for Claude Code, opencode, Codex, and any agent that reads a `SKILL.md`.
 
-Every skill in the collection is named `research-*`, so a skill's origin is visible from its name. Nine of the fifteen are the paper pipeline. The other six cover the work around it: ideation, experiment design, statistical power, autonomous project loops, systems-venue writing, and conference talks.
+Every skill in the collection is named `research-*`, so a skill's origin is visible from its name. Nine of the nineteen are the paper pipeline. Four cover the experiments and the evidence: task setup, a budgeted experiment loop, ablation studies, and a claim audit, adapted from [Sakana AI's AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3). The other six cover ideation, experiment design, statistical power, autonomous project loops, systems-venue writing, and conference talks.
 
 > **What it is:** a research toolkit packaged as reusable skills, with a multi-agent paper pipeline at its core.
 > **What it is not:** a substitute for human scientific judgment. You remain responsible for the correctness, originality, and integrity of every generated manuscript.
@@ -15,10 +15,12 @@ Every skill in the collection is named `research-*`, so a skill's origin is visi
 |---|---|
 | Input | `idea.md`, `experimental_log.md`, a LaTeX template, optional figures, a research cutoff |
 | Output | verified bibliography, figures, `final_paper.tex`, `final_paper.pdf`, optional metrics |
-| Pipeline | outline → literature + plotting (parallel) → section writing → refinement → evaluation |
-| Skills | 15 skills, all named `research-*`: a 9-skill paper pipeline (`research-orchestra` plus eight stages) and 6 companions, each a portable `SKILL.md` package |
+| Experiments | task setup → budgeted experiment loop → ablations and final evaluation |
+| Pipeline | outline → literature + plotting (parallel) → section writing → refinement + evidence audit → evaluation |
+| Skills | 19 skills, all named `research-*`: a 9-skill paper pipeline (`research-orchestra` plus eight stages), 4 experiment and evidence skills, and 6 companions, each a portable `SKILL.md` package |
 | Templates | CVPR 2025, ICLR 2025, IEEE conference, arXiv preprint, OSDI/SOSP/ASPLOS/NSDI, or any custom venue |
 | Citation safety | Semantic Scholar + arXiv/Crossref/DBLP verification, strict cutoff, targeted matches at >= 90 |
+| Number safety | every number in the paper traces to the experimental log or a declared derivation |
 | Works with | Claude Code, opencode, Codex-style agents, custom `SKILL.md` runtimes |
 | License | Apache-2.0 |
 
@@ -33,14 +35,15 @@ Every skill in the collection is named `research-*`, so a skill's origin is visi
 | GitHub Copilot | add the marketplace `MinLee0210/paper-orchestra-skills`, then install |
 | From a clone | `./install.sh` (symlinks into `~/.claude/skills` and `~/.config/opencode/skills`; on Windows see [Install on Windows](#install-on-windows)) |
 
-Each skill is a plain directory and can be installed on its own, with two exceptions that cross the skill
+Each skill is a plain directory and can be installed on its own, with these exceptions, which cross the skill
 boundary by calling another skill's script:
 
-- `research-orchestra` runs `research-inputs/scripts/validate_inputs.py` and `research-content-refinement/scripts/compile_latex.py`;
+- `research-orchestra` runs `research-inputs/scripts/validate_inputs.py`, `research-content-refinement/scripts/compile_latex.py`, and `research-evidence-audit/scripts/check_numbers.py`;
+- `research-section-writing` and `research-content-refinement` run the same number check;
 - `research-evaluation` reuses `research-content-refinement/scripts/aggregate_reviews.py`.
 
-Install the plugin to get all fifteen, or install those pairs together. A lone `--skill research-orchestra`
-will not be able to compile a draft.
+Install the plugin to get all nineteen, or install those groups together. A lone `--skill research-orchestra`
+will not be able to compile or audit a draft.
 
 ### Maintaining the plugin manifests
 
@@ -86,6 +89,7 @@ Use the research-content-refinement skill to improve the draft and produce the f
 - `SEMANTIC_SCHOLAR_API_KEY` (optional) to raise literature-verification rate limits.
 - `PyMuPDF` and `Pillow` (optional) for rendering PDF pages during review.
 - `pytest` (optional) to run the offline test suite.
+- The experiment scripts (`research-task-setup`, `research-experiment-loop`) are written for macOS and Linux; on Windows their process cleanup is weaker, so run them in WSL.
 - `numpy`, `pandas`, `scipy`, `statsmodels` (optional, Python 3.12+) for the scripts in `research-experimental-design` and `research-statistical-power`; `python-pptx` for `research-conference-talks`.
 
 No model API key is required by the skills. They use the model and tools provided by the host agent.
@@ -93,6 +97,28 @@ No model API key is required by the skills. They use the model and tools provide
 ## Proof it runs
 
 The repo ships a complete synthetic run: [`examples/paper-project/final_paper.pdf`](examples/paper-project/final_paper.pdf) (5 pages), its figures, a cached 12-paper bibliography (below the 20-paper target for a real paper), one refinement round scored by three independent reviewers, and [`run_report.json`](examples/paper-project/run_report.json). The demo is deliberately labeled as synthetic; it proves the pipeline and its artifacts, not a research result.
+
+## From a question to results
+
+The paper pipeline starts from an experimental log. When there is no log yet, four skills produce one without letting the search fool itself:
+
+| Step | Skill | What it guarantees |
+|---|---|---|
+| 1 | `research-task-setup` | the evaluator scores artifacts itself, and was proven with a baseline and negative programs |
+| 2 | `research-experiment-loop` | the task is sealed, each program is evaluated once, and every call counts against the budget |
+| 3 | `research-ablation-study` | one change per variant, failed runs stay visible, search and final scores stay apart |
+| 4 | `research-evidence-audit` | every number in the paper traces to the log, and an independent reader checks the claims |
+
+Try the first two on the bundled demo task, offline and in seconds:
+
+```bash
+python skills/research-task-setup/scripts/new_task.py /tmp/demo-task
+python skills/research-task-setup/scripts/check_task.py /tmp/demo-task --run --expect correct --repeat 2
+python skills/research-experiment-loop/scripts/loop.py init --task /tmp/demo-task --run /tmp/demo-run --max-evals 5
+python skills/research-experiment-loop/scripts/loop.py eval --run /tmp/demo-run --program program_0
+```
+
+These scripts run candidate code with your permissions. Use a container or a VM for code you do not trust.
 
 ## Why this exists
 
@@ -113,8 +139,8 @@ PaperOrchestra addresses this with specialized agents, machine-readable artifact
 | 1 | `research-outline` | idea, log, template, guidelines | `outline.json` | valid plan with figure, search, and citation plans |
 | 2a | `research-literature-review` | outline + materials | verified registry, `references.bib`, citation map, cited Intro/Related Work | every citation verified; targeted matches >= 90 with year/author; cutoff respected |
 | 2b | `research-plotting` | outline + materials | figures, captions, manifests | every planned figure produced or explicitly skipped |
-| 3 | `research-section-writing` | merged template + plan | complete LaTeX draft | compiles to PDF |
-| 4 | `research-content-refinement` | draft + log + guidelines | final `.tex` and `.pdf` | score improves on the delta (no absolute threshold); page limit met; no undefined refs |
+| 3 | `research-section-writing` | merged template + plan | complete LaTeX draft, `claims_grounding.json` | compiles to PDF; no number check errors |
+| 4 | `research-content-refinement` | draft + log + guidelines | final `.tex` and `.pdf` | score improves on the delta (no absolute threshold); page limit met; no undefined refs; evidence audit passes |
 | 5 | `research-evaluation` | final paper + optional ground truth | citation F1, lit-review score, SxS wins | metrics computed from real files |
 
 Stages 2a and 2b are independent and can run in parallel. The orchestrator merges their outputs before stage 3.
@@ -133,6 +159,15 @@ Stages 2a and 2b are independent and can run in parallel. The orchestrator merge
 | [`research-content-refinement`](skills/research-content-refinement/SKILL.md) | review, revise, fix formatting, and compile the final PDF |
 | [`research-evaluation`](skills/research-evaluation/SKILL.md) | measure citation F1, literature quality, and side-by-side wins |
 
+### Experiment and evidence skills
+
+| Skill | Use it when you need to… |
+|---|---|
+| [`research-task-setup`](skills/research-task-setup/SKILL.md) | turn a problem or repository into a scored task with a trustworthy evaluator and baseline |
+| [`research-experiment-loop`](skills/research-experiment-loop/SKILL.md) | optimize against that task with a fixed budget, an append-only ledger, and rubric checks |
+| [`research-ablation-study`](skills/research-ablation-study/SKILL.md) | attribute the gain with ablations and baselines, confirm it on held-out data, add post-hoc analyses |
+| [`research-evidence-audit`](skills/research-evidence-audit/SKILL.md) | check that every number and claim in a manuscript is supported |
+
 ### Research companion skills
 
 The paper pipeline turns finished experiments into a paper. These skills cover the work around it: finding
@@ -149,8 +184,9 @@ MIT-licensed projects (see [NOTICE](NOTICE)).
 | [`research-conference-talks`](skills/research-conference-talks/SKILL.md) | turn a compiled paper into Beamer/PPTX slides with speaker notes |
 
 A typical flow: `research-ideation` → `research-experimental-design` → `research-statistical-power` →
-(run the experiments) → `research-orchestra` → `research-conference-talks`. `research-autoresearch` can drive the
-whole sequence and hands the writing stage to `research-orchestra`.
+`research-task-setup` → `research-experiment-loop` → `research-ablation-study` → `research-orchestra` →
+`research-conference-talks`. `research-autoresearch` can drive the whole sequence and hands the writing stage to
+`research-orchestra`.
 
 Each skill contains a `SKILL.md` with the workflow, plus `references/` for prompts and schemas and `scripts/` for deterministic operations. Read only what the task needs; the main file is deliberately short.
 
@@ -179,6 +215,8 @@ paper_project/
 │   ├── references.bib
 │   └── updated_template.tex
 ├── latex_writeup/raw_draft_paper.tex
+├── claims_grounding.json
+├── evidence_audit/
 ├── final_paper.tex
 ├── final_paper.pdf
 └── metrics/
@@ -203,6 +241,19 @@ python skills/research-literature-review/scripts/semantic_scholar.py \
   search --title "AdamW" --author "Loshchilov" --year 2019 --targeted --cutoff 2024-11
 ```
 
+## Numbers are checked, not trusted
+
+`research-evidence-audit` reads the final LaTeX and fails on any decimal or percentage that is neither in the experimental log nor reproduced by a declared derivation:
+
+```bash
+cd examples/paper-project
+python ../../skills/research-evidence-audit/scripts/check_numbers.py final_paper.tex \
+  --source raw_materials/experimental_log.md --source raw_materials/idea.md \
+  --claims claims_grounding.json
+```
+
+The script is a floor: it cannot tell whether a matching number sits in the wrong sentence. The second pass, an independent read-only audit, covers that.
+
 ## Evaluation
 
 `research-evaluation` implements four measurements from the PaperOrchestra paper:
@@ -220,7 +271,7 @@ Metrics are useful for detecting regressions. They are not a substitute for huma
 
 ### What is PaperOrchestra Skills?
 
-It is a set of fifteen reusable agent skills, all named `research-*`. Nine implement the PaperOrchestra multi-agent paper-writing method, each stage a separate skill with its own inputs, outputs, quality gate, and supporting scripts. The other six cover ideation, experimental design, statistical power, autonomous research loops, systems-paper writing, and conference talks.
+It is a set of nineteen reusable agent skills, all named `research-*`. Nine implement the PaperOrchestra multi-agent paper-writing method, each stage a separate skill with its own inputs, outputs, quality gate, and supporting scripts. Four cover task setup, budgeted experiment loops, ablation studies, and evidence auditing. The other six cover ideation, experimental design, statistical power, autonomous research loops, systems-paper writing, and conference talks.
 
 ### How is it different from a single “write my paper” prompt?
 
@@ -228,7 +279,7 @@ A single prompt produces fluent text with no verification. This pipeline separat
 
 ### Can it write a paper from scratch?
 
-It can draft a paper from an idea and an experimental log. It cannot perform the research, invent valid experiments, or certify claims. If the log lacks a result, the pipeline is designed to leave it out rather than fabricate it.
+It can draft a paper from an idea and an experimental log. The experiment skills help an agent run a scored search and ablations to produce that log, but they cannot guarantee that the experiments are the right ones or certify the claims. If the log lacks a result, the pipeline is designed to leave it out rather than fabricate it.
 
 ### Does it fabricate citations?
 
@@ -252,7 +303,7 @@ You can write and refine a paper offline only if a verified registry from an ear
 
 ### Is there a test suite and CI?
 
-Yes. `tests/` runs offline with pytest; it covers leakage blocking, outline validation, matching thresholds and provider fallbacks, bibliography construction, reviewer aggregation, LaTeX linting, template scaffolding, and the demo output. `.github/workflows/ci.yml` runs the tests and compiles the CVPR, ICLR, IEEE, and arXiv bundles; the four systems bundles are scaffolded and validated but not compiled in CI.
+Yes. `tests/` runs offline with pytest; it covers leakage blocking, outline validation, matching thresholds and provider fallbacks, bibliography construction, reviewer aggregation, LaTeX linting, template scaffolding, task checking, the experiment ledger, ablation summaries, number traceability, and the demo output. `.github/workflows/ci.yml` runs the tests and compiles the CVPR, ICLR, IEEE, and arXiv bundles; the four systems bundles are scaffolded and validated but not compiled in CI.
 
 ### Is there a sample output?
 
@@ -317,12 +368,12 @@ Run the offline suite:
 python -m pytest -q
 ```
 
-The tests cover the blocking leakage gate, outline validation, targeted matching, provider fallbacks, bibliography construction, reviewer aggregation, LaTeX linting, template scaffolding, compilation, and the committed demo output. CI compiles the CVPR, ICLR, IEEE, and arXiv bundles and runs the deterministic pipeline stages.
+The tests cover the blocking leakage gate, outline validation, targeted matching, provider fallbacks, bibliography construction, reviewer aggregation, LaTeX linting, template scaffolding, compilation, task checking, the experiment ledger, ablation summaries, number traceability, and the committed demo output. CI compiles the CVPR, ICLR, IEEE, and arXiv bundles and runs the deterministic pipeline stages.
 
 ## Repository structure
 
 ```text
-skills/                            # 15 Agent Skills, all named research-*
+skills/                            # 19 Agent Skills, all named research-*
 ├── research-orchestra/            # pipeline entry point + status script
 ├── research-inputs/               # raw-material templates, leakage validator
 ├── research-outline/              # outline prompt, schema, validator
@@ -332,6 +383,10 @@ skills/                            # 15 Agent Skills, all named research-*
 ├── research-section-writing/      # section prompt, LaTeX conventions, linter
 ├── research-content-refinement/   # compile, render, review decision, prompts
 ├── research-evaluation/           # citation F1, SxS aggregation, rubrics
+├── research-task-setup/           # task scaffold and checker (Apache-2.0 upstream)
+├── research-experiment-loop/      # budgeted evaluation ledger (Apache-2.0 upstream)
+├── research-ablation-study/       # variant design and summaries (Apache-2.0 upstream)
+├── research-evidence-audit/       # number check and claim audit (Apache-2.0 upstream)
 ├── research-ideation/             # ideation workflow + 13 lenses (MIT)
 ├── research-experimental-design/  # randomization, blocking, DOE (MIT)
 ├── research-statistical-power/    # sample size, MDE, power curves (MIT)
@@ -354,15 +409,18 @@ THIRD_PARTY_LICENSES/        # upstream MIT license texts
 - [Citation policy](docs/citation-policy.md) — verification thresholds and cutoff rules.
 - [Evaluation](docs/evaluation.md) — metrics, rubrics, and reporting.
 - [Upstream notes](docs/upstream.md) — what was ported, changed, and removed.
+- [Changelog](CHANGELOG.md) — releases.
 - [FAQ](docs/faq.md) — longer answers for humans and answer engines.
 
 ## Keywords
 
-automated research paper writing · AI paper writer · LaTeX manuscript generation · multi-agent paper writing · literature review agent · citation verification · research ideation · experiment design · statistical power · Agent Skills · Claude Code skills · opencode skills · PaperWritingBench · PaperOrchestra · CVPR 2025 template · ICLR 2025 template · IEEE conference template · arXiv preprint template · OSDI template · SOSP template · citation F1 · LLM peer review
+automated research paper writing · AI paper writer · LaTeX manuscript generation · multi-agent paper writing · literature review agent · citation verification · research ideation · experiment design · AI scientist · autonomous experiment loop · ablation study · claim verification · statistical power · Agent Skills · Claude Code skills · opencode skills · PaperWritingBench · PaperOrchestra · CVPR 2025 template · ICLR 2025 template · IEEE conference template · arXiv preprint template · OSDI template · SOSP template · citation F1 · LLM peer review
 
 ## Attribution and license
 
 The method, prompts, and conference templates derive from [Google Research's PaperOrchestra](https://github.com/google-research/paper-orchestra), licensed under Apache-2.0. This repository's skill packaging and scripts are released under Apache-2.0 as well. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
+
+The experiment and evidence skills are adapted from [Sakana AI's AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3), also Apache-2.0.
 
 PaperOrchestra citation:
 
@@ -371,6 +429,17 @@ PaperOrchestra citation:
   title={PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing},
   author={Song, Yiwen and Song, Yale and Pfister, Tomas and Yoon, Jinsung},
   journal={arXiv preprint arXiv:2604.05018},
+  year={2026}
+}
+```
+
+The Agentic Scientist citation:
+
+```bibtex
+@article{lange2026agentic,
+  title={The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery},
+  author={Lange, Robert Tjarko and Grillotti, Luca and Yamada, Yutaro and Charakorn, Rujikorn and Ha, David},
+  journal={arXiv preprint arXiv:2610.18933},
   year={2026}
 }
 ```

@@ -1,6 +1,6 @@
 # PaperOrchestra Skills
 
-> PaperOrchestra Skills is an open-source collection of Agent Skills that turns raw research materials (an idea brief and an experimental log) into a submission-ready LaTeX research paper and PDF. It is a skill-native port of Google Research's PaperOrchestra multi-agent paper-writing framework.
+> PaperOrchestra Skills is an open-source collection of Agent Skills that turns raw research materials (an idea brief and an experimental log) into a submission-ready LaTeX research paper and PDF, and helps produce that log through budgeted experiments and ablations. Its paper pipeline is a skill-native port of Google Research's PaperOrchestra; its experiment and evidence skills are adapted from Sakana AI's AI-Scientist-v3.
 
 ## What it does
 - Generates a structured paper outline with a figure plan, literature search strategy, and exhaustive citation hints.
@@ -9,6 +9,8 @@
 - Writes Introduction, Related Work, Method, Experiments, Conclusion, tables, and appendix into a conference LaTeX template.
 - Iteratively reviews and refines the manuscript, keeping only revisions that improve a reviewer score, then fixes formatting and compiles the final PDF.
 - Evaluates citation precision/recall/F1, literature review quality, overall quality, and side-by-side win rates.
+- Sets up scored tasks, runs a budgeted experiment loop against a sealed evaluator, and summarizes ablations and baselines.
+- Checks that every number in the manuscript traces to the experimental log or a declared derivation.
 
 ## Key facts
 - Format: Agent Skills (SKILL.md + references/ + scripts/).
@@ -37,17 +39,22 @@ Clone the repository and run ./install.sh, or symlink any skills/<name> director
 - research-section-writing: remaining LaTeX sections, tables, figures.
 - research-content-refinement: peer-review loop, formatting pass, final PDF.
 - research-evaluation: citation F1, rubrics, side-by-side aggregation.
+- research-task-setup: scored task scaffold, evaluator contract, replay and negative tests.
+- research-experiment-loop: sealed task, evaluation budget ledger, rubric and memory protocol.
+- research-ablation-study: ablations, baselines, final evaluation, post-hoc analyses.
+- research-evidence-audit: number traceability and independent claim audit.
 
 ## Links
 - Repository: https://github.com/MinLee0210/paper-orchestra-skills
 - Upstream: https://github.com/google-research/paper-orchestra
+- Upstream (experiment skills): https://github.com/SakanaAI/AI-Scientist-v3
 - Paper: https://arxiv.org/abs/2604.05018
 - Sample output: examples/paper-project/final_paper.pdf
 - Documentation: docs/README.md
 - FAQ: docs/faq.md
 
 ## License
-Apache-2.0. Prompts and templates adapted from PaperOrchestra (Apache-2.0). See NOTICE and LICENSE.
+Apache-2.0. Prompts and templates adapted from PaperOrchestra (Apache-2.0) and AI-Scientist-v3 (Apache-2.0). See NOTICE and LICENSE.
 - research-ideation: diverge-converge-refine workflow plus 13 ideation lenses, from analogy to constraint manipulation.
 - research-experimental-design: randomization, blocking, factorial/DOE designs before data collection.
 - research-statistical-power: sample size, MDE and power curves.

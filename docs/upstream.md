@@ -79,3 +79,44 @@ Changed deliberately:
 ## License
 
 Upstream is Apache-2.0. The prompts and templates adapted here retain that license. See `NOTICE` and `LICENSE`.
+
+## AI-Scientist-v3
+
+Version 0.2.0 adds ideas from [SakanaAI/AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3), "The Agentic Scientist" (Lange et al., 2026), read at commit `f8ae47d`, Apache-2.0.
+
+Upstream is a harness: it launches coding agents in containers, schedules GPUs, publishes artifacts atomically, and drives six phases from a task directory to a paper. This repository takes the working rules and expresses them as skills with small standard-library scripts.
+
+### Mapping
+
+| Upstream component | Here |
+|---|---|
+| `skills/setup-task` | `research-task-setup` |
+| `src/agents/skills/create-idea`, `edit-program`, `evaluate-program`, `verify-rubrics`, `memory-log`; `skills/run-campaign` | `research-experiment-loop` + `scripts/loop.py` |
+| variants pipeline, final evaluation, post-hoc prompts, no-winner studies | `research-ablation-study` + `scripts/summarize_ablations.py` |
+| `scientific-evidence`, `validate_claims.py`, evidence-audit prompt | `research-evidence-audit` + `scripts/check_numbers.py` |
+| `prompts/shared/paper_writing_style.md` | `research-section-writing/references/writing-style.md` |
+| `paper_strategy.md` framing rules | framing rules in `research-outline` |
+| review and revision boundaries | `research-content-refinement` |
+| post-draft reference gap prompt | citation gap pass in `research-literature-review` |
+| figure readability budgets | `research-plotting` |
+
+### What changed
+
+- `research-task-setup/assets/evaluate.py` is a shortened, modified version of upstream's evaluator template. The other scripts are new. All use only the standard library.
+- The demo task is new. The evaluator contract keeps upstream's command line, `metrics.json`, `correct.json`, and `program_spec.toml` layout.
+- Grounding is by value: numbers are matched against the Markdown log, with arithmetic derivations for computed ones. Upstream resolves source ids in a generated data file and `@evidence[[...]]` links.
+- The checker adds a replay comparison and detects an evaluator that modifies the task.
+
+### What was not ported
+
+- The `agsci` command, containers, Slurm launch scripts, GPU leases, and artifact publication.
+- Sealed candidate isolation through a broker. **The scripts here do not sandbox candidate code.**
+- Task drafting from a brief, qualification, and automated repair.
+- The run inspector, cost tracking, and concept-figure generation through Autoillustrate.
+- A mandatory Supplementary Information section: it is a choice of that harness, not of every venue.
+
+For autonomous campaigns that need those guarantees, run the upstream harness itself.
+
+### License
+
+Apache-2.0. See `NOTICE`.

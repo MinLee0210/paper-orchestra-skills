@@ -18,7 +18,7 @@ The outline is the plan; the experimental log is the truth; the citation map is 
 - `figures/info.json` and the figure files — after the merge these live in `latex_writeup/figures/`.
 - `guidelines.md` — page limit, formatting, mandatory sections.
 
-Read `references/prompt.md` for the full writing directive and `references/latex-conventions.md` before editing.
+Read `references/prompt.md` for the full writing directive, `references/writing-style.md` for how to present results, and `references/latex-conventions.md` before editing.
 
 ## Process
 
@@ -31,11 +31,16 @@ Read `references/prompt.md` for the full writing directive and `references/latex
 7. **Keep the math grounded.** Formalize definitions, losses, and algorithms that appear in `idea.md`. Do not introduce variables or theorems the inputs do not support.
 8. **Compile.** Run the compile script from `research-content-refinement`. Fix errors before returning.
 9. **Lint.** Run `python scripts/lint_latex.py` to catch unresolved citations, missing figures, and unbalanced environments.
+10. **Ground the numbers.** Write `claims_grounding.json` at the project root: the claims that carry the argument and a derivation for every computed value (differences, ratios, relative gains). Then run the number check from `research-evidence-audit` on the draft and fix every error.
 
 ## Content rules
 
 - **No invented numbers.** Every quantitative claim traces to `experimental_log.md`.
 - **No invented citations.** Every key exists in `citation_map.json`.
+- **No unsupported comparisons.** Causal attribution to a component needs a controlled ablation in the log. Rankings and "across all" statements must follow from the tables.
+- **No invented implementation details.** Describe only what `idea.md`, the log, or readable source code shows.
+- **Negative results stay negative.** When nothing beat the baseline, or a final evaluation missed its bar, say so and state the limitation. Do not manufacture a winner.
+- **One thesis, not a diary.** Organize by claim and evidence, never by the order in which experiments ran.
 - **No orphan figures or tables.** Each one is referenced in the text.
 - **No missing figures.** Use all figures in `info.json`; if one cannot be used, say why in the handoff.
 - **Tables and figures before the Conclusion**, unless deliberately placed in the Appendix.
@@ -56,6 +61,8 @@ Read `references/prompt.md` for the full writing directive and `references/latex
 
 Write `latex_writeup/raw_draft_paper.tex` containing the full document, not a diff.
 
+Also write `claims_grounding.json` (format in `research-evidence-audit`).
+
 Handoff message:
 
 - sections written
@@ -69,4 +76,5 @@ Handoff message:
 
 - `references/prompt.md` — complete section-writing directive.
 - `references/latex-conventions.md` — table, figure, citation, and appendix patterns.
+- `references/writing-style.md` — abstract, results, consistency, and claim-strength rules.
 - `scripts/lint_latex.py` — structural and reference checks.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paper-orchestra-skills",
-  "version": "0.1.0",
-  "description": "Agent Skills that turn an idea and experimental log into a submission-ready LaTeX research paper: outline, verified literature review, figures, section writing, peer-review refinement and evaluation.",
+  "version": "0.2.0",
+  "description": "Agent Skills for research: scored task setup, budgeted experiment loops, ablations, and a paper pipeline with verified literature, figures, section writing, peer-review refinement and an evidence audit.",
   "author": {
     "name": "MinLee0210",
     "url": "https://github.com/MinLee0210"
@@ -12,6 +12,8 @@
   "keywords": [
     "agent-skills",
     "research-paper",
+    "ai-scientist",
+    "ablation-study",
     "latex",
     "literature-review",
     "peer-review",

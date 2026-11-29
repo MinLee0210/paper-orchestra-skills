@@ -5,104 +5,128 @@
     "url": "https://github.com/MinLee0210"
   },
   "metadata": {
-    "description": "Agent Skills that turn an idea and experimental log into a submission-ready LaTeX research paper: outline, verified literature review, figures, section writing, peer-review refinement and evaluation."
+    "description": "Agent Skills for research: scored task setup, budgeted experiment loops, ablations, and a paper pipeline with verified literature, figures, section writing, peer-review refinement and an evidence audit."
   },
   "plugins": [
     {
       "name": "paper-orchestra-skills",
       "source": "./",
-      "description": "Agent Skills that turn an idea and experimental log into a submission-ready LaTeX research paper: outline, verified literature review, figures, section writing, peer-review refinement and evaluation.",
-      "version": "0.1.0"
+      "description": "Agent Skills for research: scored task setup, budgeted experiment loops, ablations, and a paper pipeline with verified literature, figures, section writing, peer-review refinement and an evidence audit.",
+      "version": "0.2.0"
+    },
+    {
+      "name": "research-ablation-study",
+      "source": "./skills/research-ablation-study",
+      "description": "Find out why a winning method works: design ablations and baselines from the diff against the starting program, run them with replications under one evaluator, confirm the winner on a held-out final evaluation, add post-hoc analyses from existing artifacts, and report what the evidence supports. Use after an experiment produced a candidate result and before writing it up, or when the user asks for ablations, baselines, component attribution, or negative-result analysis. For sizing replications use research-statistical-power.",
+      "version": "0.2.0"
     },
     {
       "name": "research-autoresearch",
       "source": "./skills/research-autoresearch",
       "description": "Orchestrates end-to-end autonomous AI research projects using a two-loop architecture. The inner loop runs rapid experiment iterations with clear optimization targets. The outer loop synthesizes results, identifies patterns, and steers research direction. Routes to domain-specific skills for execution, supports continuous agent operation via Claude Code /loop and OpenClaw heartbeat, and hands writing to research-orchestra and talks to research-conference-talks. Use when starting a research project, running autonomous experiments, or managing a multi-hypothesis research effort.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-conference-talks",
       "source": "./skills/research-conference-talks",
       "description": "Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral talks, spotlight presentations, or invited talks for ML and systems conferences.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-content-refinement",
       "source": "./skills/research-content-refinement",
       "description": "Iteratively review, revise, and compile a LaTeX research paper using simulated peer review and a visual formatting pass, keeping only revisions that do not lower the score. Use when a draft already exists and the user wants to improve it, address reviewer feedback, fix page-limit or layout problems, resolve LaTeX compile errors, or produce the final PDF. Also use after section writing as the final stage of the paper pipeline.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-evaluation",
       "source": "./skills/research-evaluation",
       "description": "Evaluate a generated research paper against a ground-truth paper, a baseline, or a benchmark. Use when the user asks to score, benchmark, compare, or ablate paper-writing quality, measure citation precision/recall/F1, judge literature reviews, compute side-by-side win rates, or reproduce PaperWritingBench-style evaluation. Also use after generation to report objective metrics instead of impressions.",
-      "version": "0.1.0"
+      "version": "0.2.0"
+    },
+    {
+      "name": "research-evidence-audit",
+      "source": "./skills/research-evidence-audit",
+      "description": "Verify that a manuscript says only what its evidence supports: check every number in the LaTeX against the experimental log, require an arithmetic derivation for computed values, and run an independent read-only audit of claims, comparisons, and wording. Use after drafting or revising a paper, before submission, when the user asks to fact-check, ground, or verify results in a manuscript, or when a research-orchestra gate requires it. Citation existence is checked by research-literature-review; writing quality by research-content-refinement.",
+      "version": "0.2.0"
+    },
+    {
+      "name": "research-experiment-loop",
+      "source": "./skills/research-experiment-loop",
+      "description": "Run a budgeted, evidence-logged optimization loop against a fixed evaluator: propose one testable idea with rubrics, copy the best program, change it, evaluate it once, verify the rubrics, record what was learned, and decide the next step. Use when a scored task already exists and the user wants to improve a program or method iteratively, run a search campaign, resume one, or report its status and best result. Needs a task from research-task-setup. For open-ended multi-hypothesis projects use research-autoresearch.",
+      "version": "0.2.0"
     },
     {
       "name": "research-experimental-design",
       "source": "./skills/research-experimental-design",
       "description": "Designs experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interpretable. Use whenever someone is planning a study, asks how to assign subjects/samples to groups, mentions randomization, blocking, stratification, controls, factorial or fractional-factorial designs, design of experiments (DOE), screening many factors, response-surface optimization, crossover or repeated-measures or split-plot designs, cluster/group randomization, Latin squares, plate layouts, batch/run-order effects, replication vs. pseudoreplication, or sequential/adaptive/group-sequential designs. Trigger even for informal phrasings like 'how should I set up this experiment', 'how do I avoid confounding', 'what's the best way to test these 6 factors', or 'assign these mice to conditions'. For computing the sample size or power once the design is chosen, use research-statistical-power; analyzing data already collected is out of scope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-ideation",
       "source": "./skills/research-ideation",
       "description": "Structured ideation for research: a diverge-converge-refine workflow plus 13 cognitive-science lenses (problem reframing, hard/soft/hidden constraints, structural analogy and bisociation, negation, abstraction laddering, tension synthesis, adjacent possible, composition, stakeholder rotation, boundary probing, simplicity). Use when exploring a problem space, choosing or pivoting a research direction, judging whether an idea is worth pursuing, preparing a brainstorming session, or when candidate directions feel too conventional - including fixation, tunnel vision, incrementalism, and analysis paralysis. Not for literature surveys (use research-literature-review), experiment design (research-experimental-design), sample sizing (research-statistical-power), or running experiments (research-autoresearch).",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-inputs",
       "source": "./skills/research-inputs",
       "description": "Prepare, normalize, and audit raw materials for automated research-paper writing. Use whenever a user is starting a paper project, has messy notes or experiment outputs, needs an idea.md or experimental_log.md, wants to remove citations, author identities, or leaked paper metadata before generation, or needs figures/info.json. Also use when the research-orchestra pipeline fails its input gate.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-literature-review",
       "source": "./skills/research-literature-review",
       "description": "Discover, verify, deduplicate, and cite real academic literature, then write the Introduction and Related Work sections. Use when the user asks for a literature review, related work, citation gathering, bibliography or BibTeX construction, citation coverage, or wants to find and verify papers for a manuscript. Also use when another paper-writing skill needs registry.json, citation_map.json, references.bib, or a cited LaTeX template. Enforces a research cutoff and rejects unverifiable citations.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-orchestra",
       "source": "./skills/research-orchestra",
       "description": "End-to-end orchestration for writing a submission-ready AI research paper from raw materials. Use when the user wants to generate, draft, write, or assemble a full research paper, LaTeX manuscript, or conference submission from an idea file plus experimental logs, or wants the complete PaperOrchestra multi-agent workflow run or resumed. Coordinates outline generation, figure generation, verified literature review, section writing, content refinement, and optional evaluation. Do not use for editing a single paragraph or for a literature-only request; use the narrower stage skill instead.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-outline",
       "source": "./skills/research-outline",
       "description": "Build the machine-readable plan for an AI research paper: figure plan, intro/related-work search strategy, section outline, and exhaustive citation hints. Use before drafting whenever the user has an idea and experimental log and needs an outline, story, figure plan, paper structure, or search plan, or when another paper-writing skill needs outline.json. Also use to repair or expand an existing outline.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-plotting",
       "source": "./skills/research-plotting",
       "description": "Generate publication-quality figures for a research paper from raw materials: statistical plots, conceptual diagrams, captions, and a critic-driven revision loop. Use when the user asks for paper figures, plots, charts, architecture diagrams, teaser figures, or visual summaries, when plotting_plan exists in outline.json, or when a draft is missing figures. Do not use for general graphic design or slide decks.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-section-writing",
       "source": "./skills/research-section-writing",
       "description": "Write the remaining sections of a LaTeX research paper from a structured outline, verified citation map, figures, and experimental log, producing a complete compilable manuscript. Use after the Introduction and Related Work are filled, or whenever the user needs the abstract, method, experiments, results, discussion, conclusion, tables, or appendix drafted into an existing template. Do not use to invent results or to fill in missing data.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-statistical-power",
       "source": "./skills/research-statistical-power",
       "description": "Calculates sample sizes and statistical power for study planning. Applies when someone asks 'how many subjects/samples/replicates do I need', wants an a priori power analysis, a minimum detectable effect (MDE), a power curve, or needs to justify a sample size for a grant, IRB protocol, or pre-registration. Covers closed-form power for t-tests, ANOVA, proportions, correlations, chi-square, and regression, plus simulation-based (Monte Carlo) power for complex designs — logistic/Poisson regression, mixed models, cluster-randomized trials, survival, and interactions. Also handles requests that only mention an effect size, alpha, or '80% power' without saying 'power analysis' explicitly. For laying out the study (randomization, blocking, factorial/DOE, crossover, sequential designs) use research-experimental-design; analyzing data already collected is out of scope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "research-systems-paper-writing",
       "source": "./skills/research-systems-paper-writing",
       "description": "Comprehensive guide for writing systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Provides paragraph-level structural blueprints, writing patterns, venue-specific checklists, reviewer guidelines, and conference deadlines. Use it for page budgets, section blueprints, and venue checklists on systems papers; for end-to-end generation from an idea and experimental log, use research-orchestra, and scaffold a venue with research-template (which ships the OSDI/SOSP/ASPLOS/NSDI templates).",
-      "version": "0.1.0"
+      "version": "0.2.0"
+    },
+    {
+      "name": "research-task-setup",
+      "source": "./skills/research-task-setup",
+      "description": "Turn a research problem, benchmark, or code repository into a scored task that an agent can safely optimize: task.md, a trustworthy evaluator, and a validated baseline program. Use when the user wants to set up, port, wrap, or scaffold an experiment, benchmark, leaderboard, or optimization target before any search or experiment loop runs, or when an existing score cannot be trusted. Not for statistical study design (use research-experimental-design) or for running the optimization itself (use research-experiment-loop).",
+      "version": "0.2.0"
     },
     {
       "name": "research-template",
       "source": "./skills/research-template",
       "description": "Select, scaffold, and adapt a LaTeX template and its writing guidelines for automated paper generation. Use when the user names a venue or format (CVPR, ICLR, IEEE conference, arXiv preprint, OSDI, SOSP, ASPLOS, NSDI, two-column, single-column), needs template.tex plus guidelines.md, wants to add a custom template, or needs to check page limits, fonts, and required packages before drafting.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

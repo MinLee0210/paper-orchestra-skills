@@ -25,7 +25,7 @@ This skill merges the earlier `research-brainstorming` and `research-creative-th
 - Preparing a session with collaborators
 - Moving fields and looking for a high-leverage entry point
 
-**Not for:** surveying a field's literature (use `research-literature-review`), designing or sizing an experiment once you have a question (use `research-experimental-design`, `research-statistical-power`), or executing an experiment loop (use `research-autoresearch`).
+**Not for:** surveying a field's literature (use `research-literature-review`), designing or sizing an experiment once you have a question (use `research-experimental-design`, `research-statistical-power`), or executing an experiment loop (use `research-experiment-loop` against a fixed score, or `research-autoresearch` for an open-ended project).
 
 ## Workflow
 

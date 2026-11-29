@@ -48,3 +48,22 @@ def test_user_bib_is_reverified_not_merged():
 def test_trigger_descriptions_do_not_claim_everything():
     assert "for all systems conference paper writing" not in read("skills/research-systems-paper-writing/SKILL.md")
     assert "produces research presentations and papers" not in read("skills/research-autoresearch/SKILL.md")
+
+
+def test_evidence_gate_is_wired_into_the_pipeline():
+    orchestra = read("skills/research-orchestra/SKILL.md")
+    assert "research-evidence-audit" in orchestra and "check_numbers.py" in orchestra
+    assert "claims_grounding.json" in read("skills/research-section-writing/SKILL.md")
+    refinement = read("skills/research-content-refinement/SKILL.md")
+    assert "adds an unsupported number is rejected" in refinement
+
+
+def test_revisions_never_edit_the_log_to_pass_the_audit():
+    assert "Never add a number to the experimental log" in read("skills/research-evidence-audit/SKILL.md")
+    assert "Do not edit the experimental log" in read("skills/research-content-refinement/SKILL.md")
+
+
+def test_autonomous_project_routes_to_the_budgeted_loop():
+    text = read("skills/research-autoresearch/SKILL.md")
+    for name in ("research-task-setup", "research-experiment-loop", "research-ablation-study"):
+        assert name in text

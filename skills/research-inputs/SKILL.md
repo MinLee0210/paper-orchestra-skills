@@ -55,6 +55,7 @@ This file is the *only* source of numbers. It should include:
 3. **Ablations** — one row per variant, with the variable that changed.
 4. **Qualitative observations** — what the authors noticed, written as standalone facts rather than references to a figure ("the baseline degrades sharply after 8 frames" rather than "see Figure 3").
 5. **Failed runs and caveats** — optional but valuable; they prevent overclaiming.
+6. **Search and final results, separated** — when the numbers come from an optimization loop, label search scores as proxies, report final held-out results separately, and count failed or unscored runs. `research-experiment-loop` exports the trajectory table and `research-ablation-study` produces the comparison table.
 
 Do not include:
 

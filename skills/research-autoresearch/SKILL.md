@@ -84,6 +84,8 @@ The inner loop runs tight experiment cycles with clear measurable outcomes. This
 
 There is no rigid boundary between the two loops — you decide when enough inner loop results have accumulated to warrant reflection. Typically every 5-10 experiments, or when you notice a pattern, or when progress stalls. The agent's judgment drives the rhythm.
 
+**When a hypothesis has a fixed score to optimize**, run its inner loop with `research-task-setup` (sealed evaluator and validated baseline) and `research-experiment-loop` (budgeted ledger, one evaluation per program). The ledger replaces hand-kept run counts for that hypothesis; findings.md still holds the synthesis.
+
 ### Research is Non-Linear
 
 The two-loop structure is a rhythm, not a railroad. At any point during research you can and should:
@@ -332,11 +334,11 @@ Commit at natural research milestones:
 
 When the outer loop decides to CONCLUDE:
 
-1. Ensure findings.md has a clear, well-supported narrative
+1. Ensure findings.md has a clear, well-supported narrative. For any claim about why a method works, run `research-ablation-study` first and write its tables into the experimental log
 2. Study 2-3 top related papers to learn their format, style, and section structure
 3. Invoke the `research-orchestra` skill (or `research-section-writing` for a single stage) — its `research-template` skill has CVPR 2025, ICLR 2025, IEEE conference, and arXiv templates; use `research-systems-paper-writing` for OSDI/SOSP/ASPLOS/NSDI
 4. Feed it the accumulated literature, experimental results, and findings
-5. Follow its citation verification workflow — never hallucinate references
+5. Follow its citation verification workflow — never hallucinate references — and require the `research-evidence-audit` gate to pass
 6. Generate a final comprehensive research presentation
 
 Proceed through the writing process without waiting on routine choices. If research-orchestra reports a failed gate, a missing input, or an `UNVERIFIED` value, stop that stage and report it (see the Autonomy boundary); do not paper over it. Where it only suggests optional human collaboration, adapt and keep going. The human will review and provide feedback.

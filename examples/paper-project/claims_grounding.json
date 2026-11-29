@@ -1,0 +1,41 @@
+{
+  "claims": [
+    {
+      "claim": "The routed model is within 0.5 perplexity of dense attention on both tasks; the larger gap is on CopyLong.",
+      "values": [{"value": "0.5", "derivation": "12.9 - 12.4"}],
+      "source": "experimental_log.md, Main results",
+      "citation_keys": []
+    },
+    {
+      "claim": "The routed model improves over the fixed window by 11.4 exact-match points on CopyLong and 13.2 on Needle.",
+      "values": [
+        {"value": "11.4", "derivation": "69.8 - 58.4"},
+        {"value": "13.2", "derivation": "62.9 - 49.7"}
+      ],
+      "source": "experimental_log.md, Main results"
+    },
+    {
+      "claim": "The routed model improves over the fixed stride pattern by 8.9 exact-match points on CopyLong and 10.6 on Needle.",
+      "values": [
+        {"value": "8.9", "derivation": "69.8 - 60.9"},
+        {"value": "10.6", "derivation": "62.9 - 52.3"}
+      ],
+      "source": "experimental_log.md, Main results"
+    },
+    {
+      "claim": "Removing the sparsity penalty changes Needle exact match by 1.5 points.",
+      "values": [{"value": "1.5", "derivation": "62.9 - 61.4"}],
+      "source": "experimental_log.md, Ablations"
+    },
+    {
+      "claim": "Reducing the global fraction to 12.5% costs 4.1 exact-match points on Needle.",
+      "values": [{"value": "4.1", "derivation": "62.9 - 58.8"}],
+      "source": "experimental_log.md, Ablations"
+    },
+    {
+      "claim": "Increasing the global fraction to 50% gains 0.1 exact-match points on Needle relative to the full model.",
+      "values": [{"value": "0.1", "derivation": "63.0 - 62.9"}],
+      "source": "experimental_log.md, Ablations"
+    }
+  ]
+}

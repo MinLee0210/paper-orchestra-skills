@@ -17,6 +17,10 @@ Your inputs are:
 
 Global instruction: do not analyze inputs in isolation. Synthesize information across all documents for every step.
 
+### Directive 0: Framing
+
+Before planning, state to yourself the one central claim the evidence supports best, the few method groups needed to support it, and the single reference each effect will be compared against. Do not choose the story by recency, and do not organize figures or sections around the order of the experiments. If no method beat the baseline, plan a negative-results paper and keep unscored or failed runs distinct from measured losses. Never invent a winner.
+
 ### Directive 1: Plotting and visualization plan
 
 Synthesize `experimental_log.md` and `idea.md` to identify the most compelling evidence.

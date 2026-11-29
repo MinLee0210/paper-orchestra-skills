@@ -26,6 +26,14 @@ All numbers in the generated paper must come from this file.
 | Full model | — | 0.000 | |
 | No component X | removed X | 0.000 | |
 
+## Search trajectory (optional)
+
+Search or development scores, kept apart from the results above. State how many evaluations were run, how many were valid, rejected, or unscored, and what the search score omits compared with the real benchmark.
+
+## Final held-out evaluation (optional)
+
+Results from data the search never saw, with the pass criterion and whether it was met.
+
 ## Qualitative observations
 
 - One standalone factual observation per bullet.

@@ -21,7 +21,7 @@ Read `references/outline-schema.md` for the exact output shape. Read `references
 ## Process
 
 1. **Read all four documents.** Do not plan from the idea alone; the experimental log determines which claims and figures are supportable.
-2. **Choose the story.** State the hook and the gap in one sentence each, scoped to the datasets and evaluations that exist. A gap the experiments do not test is a hallucination risk.
+2. **Choose the story.** State the central claim, the hook, and the gap in one sentence each, scoped to the datasets and evaluations that exist. A gap the experiments do not test is a hallucination risk. Pick the claim the evidence supports best, not the latest experiment, and keep only the baselines and ablations that bear on it. If nothing beat the baseline, plan a negative-results paper: the method studied, the comparison, what was scored and what was not, and the limitations.
 3. **Plan figures.** For each piece of evidence that is essential to the argument, decide whether it is a data plot or a conceptual diagram. Specify the data source, the chart type, the objective, and an aspect ratio.
 4. **Plan the literature search.** Separate macro context (Introduction: foundational work, surveys, impact) from micro comparisons (Related Work: SOTA baselines, benchmarks, limitation evidence). Give concrete queries, not topics.
 5. **Plan the sections.** Mirror the template's section commands. For every subsection, write content bullets that name the source material ("formalize the routing loss using Eq. 3 from idea.md"), not vague verbs ("describe the method").
@@ -36,6 +36,8 @@ Read `references/outline-schema.md` for the exact output shape. Read `references
 - Every section in the template appears in `section_plan`, except references and appendix.
 - Subsections are not orphaned: if `X.1` exists, `X.2` exists.
 - No result number is invented. The outline may point at a number ("report the 4.2-point gain from the log") but must not restate a value it cannot see.
+- Sections and figures are organized around claims, never around the order in which experiments ran.
+- Every comparison the outline plans exists in the log. A planned ablation claim names the controlled row that supports it.
 
 ## Output
 

@@ -32,6 +32,16 @@ It is dropped, and the gap is reported. The pipeline does not fall back to model
 
 The experimental log is the only source of numbers. Section writing extracts values directly from it. Content refinement is instructed to ignore reviewer requests for experiments that are not in the log. The table instructions say to leave a cell empty rather than estimate.
 
+`research-evidence-audit` then checks the result: a script fails on any decimal or percentage that is neither in the log (or the idea file, for method constants) nor reproduced by a declared derivation, and an independent read-only auditor checks that each value is used in the right place. The script alone cannot detect a flipped sign or a number moved to the wrong method.
+
+## Can it run experiments?
+
+It can help an agent run them. `research-task-setup` builds and validates a scored task, `research-experiment-loop` runs a budgeted search against it, and `research-ablation-study` compares the winner with ablations and baselines. The scripts execute candidate code with your permissions and do not sandbox it, so use a container or a VM for untrusted code. They do not schedule clusters or GPUs.
+
+## What if the method does not beat the baseline?
+
+That is a result. The ablation study and the writing skills support a negative-results paper: the method studied, the comparison, how many evaluations were valid, rejected, or unscored, and the limitations. Failed runs are reported, not counted as measured losses.
+
 ## How is the literature review kept from becoming a survey?
 
 The outline splits the work. The Introduction gets macro context: impact, surveys, foundational work. Related Work gets micro comparisons: methodology clusters, SOTA baselines, limitation evidence, and a bridge back to the proposed method. The two scopes are searched separately to avoid citation overlap.

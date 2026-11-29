@@ -15,6 +15,7 @@ to check. It is **not** a real publication and the numbers are illustrative.
 | `latex_writeup/raw_draft_paper.tex` | compiled 5-page draft |
 | `content_refinement_workdir/` | draft v0, v1, three-review ensembles, worklogs, page screenshots |
 | `final_paper.tex`, `final_paper.pdf` | accepted output |
+| `claims_grounding.json`, `evidence_audit/` | derivations for computed values and the number check report |
 | `run_report.json` | stage-by-stage record and warnings |
 
 Open `final_paper.pdf` to inspect the output.
@@ -28,6 +29,8 @@ Open `final_paper.pdf` to inspect the output.
   human reviews.
 - The paper is about two synthetic tasks. It does not claim real benchmark
   results.
+- Only the number check of the evidence audit was run. The independent claim
+  audit, which judges context and wording, was not.
 
 ## Regenerate the deterministic parts
 
@@ -48,6 +51,17 @@ The figures are reproducible with:
 python -m venv /tmp/paper-venv
 /tmp/paper-venv/bin/pip install matplotlib
 /tmp/paper-venv/bin/python examples/paper-project/scripts/make_demo_figures.py
+```
+
+Re-run the number check from inside the project directory:
+
+```bash
+cd examples/paper-project
+python ../../skills/research-evidence-audit/scripts/check_numbers.py final_paper.tex \
+  --source raw_materials/experimental_log.md --source raw_materials/idea.md \
+  --claims claims_grounding.json \
+  --citation-map literature_agent_output/citation_map.json \
+  --report evidence_audit/numbers_report.json
 ```
 
 Recompile the paper with:

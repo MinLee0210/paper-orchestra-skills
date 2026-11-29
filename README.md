@@ -4,7 +4,7 @@
 
 PaperOrchestra Skills is an open-source collection of portable [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills). Its core turns unstructured pre-writing materials into a complete research paper: outline, figures, verified literature review, LaTeX sections, iterative peer-review refinement, and a final PDF. It is a skill-native port of [Google Research's PaperOrchestra](https://github.com/google-research/paper-orchestra) (Song et al., 2026), redesigned for Claude Code, opencode, Codex, and any agent that reads a `SKILL.md`.
 
-Every skill in the collection is named `research-*`, so a skill's origin is visible from its name. Nine of the nineteen are the paper pipeline. Four cover the experiments and the evidence: task setup, a budgeted experiment loop, ablation studies, and a claim audit, adapted from [Sakana AI's AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3). The other six cover ideation, experiment design, statistical power, autonomous project loops, systems-venue writing, and conference talks.
+Every skill in the collection is named `research-*`, so a skill's origin is visible from its name. Nine of the twenty are the paper pipeline, and one more draws its core concept figure. Four cover the experiments and the evidence: task setup, a budgeted experiment loop, ablation studies, and a claim audit, adapted from [Sakana AI's AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3). The other six cover ideation, experiment design, statistical power, autonomous project loops, systems-venue writing, and conference talks.
 
 > **What it is:** a research toolkit packaged as reusable skills, with a multi-agent paper pipeline at its core.
 > **What it is not:** a substitute for human scientific judgment. You remain responsible for the correctness, originality, and integrity of every generated manuscript.
@@ -17,7 +17,7 @@ Every skill in the collection is named `research-*`, so a skill's origin is visi
 | Output | verified bibliography, figures, `final_paper.tex`, `final_paper.pdf`, optional metrics |
 | Experiments | task setup → budgeted experiment loop → ablations and final evaluation |
 | Pipeline | outline → literature + plotting (parallel) → section writing → refinement + evidence audit → evaluation |
-| Skills | 19 skills, all named `research-*`: a 9-skill paper pipeline (`research-orchestra` plus eight stages), 4 experiment and evidence skills, and 6 companions, each a portable `SKILL.md` package |
+| Skills | 20 skills, all named `research-*`: a 9-skill paper pipeline (`research-orchestra` plus eight stages), a concept-figure skill, 4 experiment and evidence skills, and 6 companions, each a portable `SKILL.md` package |
 | Templates | CVPR 2025, ICLR 2025, IEEE conference, arXiv preprint, OSDI/SOSP/ASPLOS/NSDI, or any custom venue |
 | Citation safety | Semantic Scholar + arXiv/Crossref/DBLP verification, strict cutoff, targeted matches at >= 90 |
 | Number safety | every number in the paper traces to the experimental log or a declared derivation |
@@ -42,7 +42,7 @@ boundary by calling another skill's script:
 - `research-section-writing` and `research-content-refinement` run the same number check;
 - `research-evaluation` reuses `research-content-refinement/scripts/aggregate_reviews.py`.
 
-Install the plugin to get all nineteen, or install those groups together. A lone `--skill research-orchestra`
+Install the plugin to get all twenty, or install those groups together. A lone `--skill research-orchestra`
 will not be able to compile or audit a draft.
 
 ### Maintaining the plugin manifests
@@ -88,6 +88,7 @@ Use the research-content-refinement skill to improve the draft and produce the f
 - `pdflatex` and `bibtex` for compiling papers. `xelatex`/`biber` are supported by the compile script.
 - `SEMANTIC_SCHOLAR_API_KEY` (optional) to raise literature-verification rate limits.
 - `PyMuPDF` and `Pillow` (optional) for rendering PDF pages during review.
+- `matplotlib`, `numpy`, and `PyMuPDF` for drawing and checking figures with `research-concept-figure`.
 - `pytest` (optional) to run the offline test suite.
 - The experiment scripts (`research-task-setup`, `research-experiment-loop`) are written for macOS and Linux; on Windows their process cleanup is weaker, so run them in WSL.
 - `numpy`, `pandas`, `scipy`, `statsmodels` (optional, Python 3.12+) for the scripts in `research-experimental-design` and `research-statistical-power`; `python-pptx` for `research-conference-talks`.
@@ -154,6 +155,7 @@ Stages 2a and 2b are independent and can run in parallel. The orchestrator merge
 | [`research-outline`](skills/research-outline/SKILL.md) | plan the paper: sections, figures, search strategy, citation hints |
 | [`research-template`](skills/research-template/SKILL.md) | scaffold CVPR 2025, ICLR 2025, IEEE conference, arXiv preprint, OSDI/SOSP/ASPLOS/NSDI, or a custom venue |
 | [`research-plotting`](skills/research-plotting/SKILL.md) | make data plots and conceptual diagrams with a critic loop |
+| [`research-concept-figure`](skills/research-concept-figure/SKILL.md) | draw Figure 1: study well-read papers, show real data, render at print size, lint legibility |
 | [`research-literature-review`](skills/research-literature-review/SKILL.md) | find, verify, deduplicate, and cite real papers; write Intro/Related Work |
 | [`research-section-writing`](skills/research-section-writing/SKILL.md) | draft the remaining sections, tables, figures, and appendix |
 | [`research-content-refinement`](skills/research-content-refinement/SKILL.md) | review, revise, fix formatting, and compile the final PDF |
@@ -271,7 +273,7 @@ Metrics are useful for detecting regressions. They are not a substitute for huma
 
 ### What is PaperOrchestra Skills?
 
-It is a set of nineteen reusable agent skills, all named `research-*`. Nine implement the PaperOrchestra multi-agent paper-writing method, each stage a separate skill with its own inputs, outputs, quality gate, and supporting scripts. Four cover task setup, budgeted experiment loops, ablation studies, and evidence auditing. The other six cover ideation, experimental design, statistical power, autonomous research loops, systems-paper writing, and conference talks.
+It is a set of twenty reusable agent skills, all named `research-*`. Nine implement the PaperOrchestra multi-agent paper-writing method, each stage a separate skill with its own inputs, outputs, quality gate, and supporting scripts. One draws the paper's core concept figure. Four cover task setup, budgeted experiment loops, ablation studies, and evidence auditing. The other six cover ideation, experimental design, statistical power, autonomous research loops, systems-paper writing, and conference talks.
 
 ### How is it different from a single “write my paper” prompt?
 
@@ -373,12 +375,13 @@ The tests cover the blocking leakage gate, outline validation, targeted matching
 ## Repository structure
 
 ```text
-skills/                            # 19 Agent Skills, all named research-*
+skills/                            # 20 Agent Skills, all named research-*
 ├── research-orchestra/            # pipeline entry point + status script
 ├── research-inputs/               # raw-material templates, leakage validator
 ├── research-outline/              # outline prompt, schema, validator
 ├── research-template/             # one scaffolder, eight venues
 ├── research-plotting/             # figure prompts, style guide, validator
+├── research-concept-figure/       # reference figures, drawing kit, figure lint
 ├── research-literature-review/    # S2 verification, BibTeX, citation map
 ├── research-section-writing/      # section prompt, LaTeX conventions, linter
 ├── research-content-refinement/   # compile, render, review decision, prompts

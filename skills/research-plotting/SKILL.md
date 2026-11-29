@@ -1,6 +1,6 @@
 ---
 name: research-plotting
-description: "Generate publication-quality figures for a research paper from raw materials: statistical plots, conceptual diagrams, captions, and a critic-driven revision loop. Use when the user asks for paper figures, plots, charts, architecture diagrams, teaser figures, or visual summaries, when plotting_plan exists in outline.json, or when a draft is missing figures. Do not use for general graphic design or slide decks."
+description: "Generate publication-quality figures for a research paper from raw materials: statistical plots, conceptual diagrams, captions, and a critic-driven revision loop. Use when the user asks for paper figures, plots, charts, secondary diagrams, or visual summaries, when plotting_plan exists in outline.json, or when a draft is missing figures. For the core concept figure (Figure 1, overview, architecture, teaser) use research-concept-figure. Do not use for general graphic design or slide decks."
 license: Apache-2.0
 ---
 
@@ -18,6 +18,8 @@ Figures carry the argument. A paper with generic plots and a hallucinated archit
 For a `plot`, code is mandatory. Never draw data by hand and never let an image model invent values.
 
 For a `diagram`, fidelity to the method matters more than polish. Label every block with the terminology from `idea.md`. Do not add components that are not in the method.
+
+The core concept figure (Figure 1, the system or architecture overview, a teaser) has its own skill, `research-concept-figure`: hand that plan entry to it when it is installed. It studies reference figures, draws measured data at final print size, and lints the result. Without it, follow the diagram rules here.
 
 ## Process per figure
 

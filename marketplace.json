@@ -27,6 +27,12 @@
       "version": "0.2.0"
     },
     {
+      "name": "research-concept-figure",
+      "source": "./skills/research-concept-figure",
+      "description": "Draw or redraw a paper's core concept figure (Figure 1, system overview, model architecture, method pipeline, teaser). Study how widely read papers draw a similar idea, show real data flowing through the method, render a vector figure at final print size from a reproducible script, and lint it for legibility. Use whenever the user asks for an architecture or overview diagram, says a method figure looks clumsy, cluttered, generic or unreadable, or wants a figure like the ones in well-known papers. Not for result charts or slide decks.",
+      "version": "0.2.0"
+    },
+    {
       "name": "research-conference-talks",
       "source": "./skills/research-conference-talks",
       "description": "Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral talks, spotlight presentations, or invited talks for ML and systems conferences.",
@@ -95,7 +101,7 @@
     {
       "name": "research-plotting",
       "source": "./skills/research-plotting",
-      "description": "Generate publication-quality figures for a research paper from raw materials: statistical plots, conceptual diagrams, captions, and a critic-driven revision loop. Use when the user asks for paper figures, plots, charts, architecture diagrams, teaser figures, or visual summaries, when plotting_plan exists in outline.json, or when a draft is missing figures. Do not use for general graphic design or slide decks.",
+      "description": "Generate publication-quality figures for a research paper from raw materials: statistical plots, conceptual diagrams, captions, and a critic-driven revision loop. Use when the user asks for paper figures, plots, charts, secondary diagrams, or visual summaries, when plotting_plan exists in outline.json, or when a draft is missing figures. For the core concept figure (Figure 1, overview, architecture, teaser) use research-concept-figure. Do not use for general graphic design or slide decks.",
       "version": "0.2.0"
     },
     {

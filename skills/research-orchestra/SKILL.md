@@ -99,7 +99,7 @@ Gate: the file must parse as JSON and contain `plotting_plan`, `intro_related_wo
 These two stages are independent after the outline exists. Run them concurrently when the environment supports subagents or parallel tool calls; otherwise run literature first, then plotting.
 
 - `research-literature-review` consumes `outline.json`, `idea.md`, `experimental_log.md`, `template.tex`, `guidelines.md`, and the cutoff. It writes `registry.json`, `citation_map.json`, `references.bib`, `updated_template.tex`, and `outline_v1.json`.
-- `research-plotting` consumes `outline.json` and the raw materials. It writes figures plus `plotting_results.json` and `figures/info.json`.
+- `research-plotting` consumes `outline.json` and the raw materials. It writes figures plus `plotting_results.json` and `figures/info.json`. It hands the overview or architecture figure to `research-concept-figure` when that skill is installed; the entry goes into the same two manifests.
 
 Merge after both finish:
 

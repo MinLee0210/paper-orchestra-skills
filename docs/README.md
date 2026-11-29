@@ -15,6 +15,7 @@ Skill-level references live next to each skill:
 - `skills/research-outline/references/` — outline prompt and schema.
 - `skills/research-literature-review/references/` — discovery and writing prompts, citation policy.
 - `skills/research-plotting/references/` — figure prompts and style rules.
+- `skills/research-concept-figure/references/` — design lessons for the core concept figure.
 - `skills/research-section-writing/references/` — writing prompt and LaTeX conventions.
 - `skills/research-content-refinement/references/` — reviewer rubric, revision and formatting prompts.
 - `skills/research-evaluation/references/` — literature, reviewer, and SxS rubrics.

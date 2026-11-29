@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `research-concept-figure`: draws the core concept figure (Figure 1, architecture or system overview). It renders figure pages from widely read arXiv papers for study, draws measured data at final print size with a small matplotlib kit and a pipeline template, and lints the PDF for printed font size, overlapping labels, lines through labels, word count, soft raster images, and Type 3 fonts. The collection grows from 19 to 20 skills.
+
+### Changed
+
+- `research-plotting` hands the core concept figure to `research-concept-figure` when it is installed.
+
 ## 0.2.0 - 2026-11-29
 
 Adds the experiment half of the research cycle and an evidence gate, adapted from [SakanaAI/AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3) (commit `f8ae47d`, Apache-2.0). The collection grows from 15 to 19 skills.

@@ -35,6 +35,7 @@ Clone the repository and run ./install.sh, or symlink any skills/<name> director
 - research-outline: outline.json generation and validation.
 - research-template: one scaffolder for CVPR/ICLR/IEEE/arXiv/OSDI/SOSP/ASPLOS/NSDI and custom venues.
 - research-plotting: plots, diagrams, captions, critic loop.
+- research-concept-figure: Figure 1 and architecture overviews from reference-figure study, measured data, and a legibility check.
 - research-literature-review: discovery, verification, BibTeX, Intro/Related Work.
 - research-section-writing: remaining LaTeX sections, tables, figures.
 - research-content-refinement: peer-review loop, formatting pass, final PDF.
